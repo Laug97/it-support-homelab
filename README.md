@@ -27,6 +27,7 @@ Hands-on practice for **Service Desk / IT Support (Level 1)** roles in Sydney, A
 | 05 | [Domain-joined Windows 11 client + Group Policy](lab-05-domain-join-gpo/) | Join a client to `lab.local` · Block Control Panel for Staff | NAT + host-only networking, DNS for domain join, GPO link to OU, `gpresult /r` | **Real build** |
 | 06 | [Low disk space on a VM host](lab-06-host-disk-space/) | C: drive red (33.6 GB free) | Measure before deleting, `VBoxManage list dvds`, keeping a live VM disk, `Get-PSDrive` (68.7 GB free) | **Real incident** |
 | 07 | [Microsoft Entra join + Intune enrollment](lab-07-intune-entra-join/) | Device "registered" instead of "joined" | Licensing, automatic enrollment (MDM scope), `dsregcmd /status`, Entra registered vs joined vs hybrid, MFA registration | **Real build + real issue** |
+| 08 | [Working incidents end to end in ServiceNow](lab-08-servicenow-incidents/) | "Printer not working for one user" · documenting the Lab 07 issue | Impact × urgency → priority, SLAs, work notes vs customer comments, resolution codes, assignment group + `itil` role | Real tool, simulated + real tickets |
 
 ### In progress
 

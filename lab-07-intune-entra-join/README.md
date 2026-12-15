@@ -40,7 +40,7 @@ AzureAdJoined   : NO
 WorkplaceJoined : YES
 ```
 
-*(Output values taken from my notes; there's no screenshot of this step.)*
+*(Output values taken from my notes at the time; the screenshot below is from after the fix.)*
 
 **WorkplaceJoined = YES** means the device was only **Entra registered**. That is the "bring your own device" mode: a personal device with a work account added. **AzureAdJoined = NO** means it was not a company-owned, Entra-joined device. "Connect" adds a work account to a personal device; it doesn't join the device.
 
@@ -62,7 +62,24 @@ WorkplaceJoined : YES
 dsregcmd /status
 
 AzureAdJoined : YES
+DomainJoined  : NO
+DeviceAuthStatus : SUCCESS
+TenantName    : Lautaro IT Lab
 ```
+
+![04-dsregcmd-status-joined.png](screenshots/04-dsregcmd-status-joined.png)
+
+*(Signed in as Sarah. Device ID, thumbprint and key container ID are masked; the output is cut before the tenant ID.)*
+
+What I check in this output:
+
+| Field | Why it matters |
+|---|---|
+| **AzureAdJoined / DomainJoined** | Which kind of join the device has (cloud, on-prem, or both = hybrid) |
+| **DeviceAuthStatus : SUCCESS** | The device can authenticate to Entra ID |
+| **TpmProtected : YES** | The device keys are stored in the TPM |
+| **TenantName** | Which organisation the device belongs to |
+| **AzureAdPrt** (SSO State section) | Whether the user has a Primary Refresh Token, needed for single sign-on to Microsoft 365 apps |
 
 In the **Intune admin center → Devices → Windows**, the device appeared:
 
